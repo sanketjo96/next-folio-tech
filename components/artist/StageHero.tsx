@@ -68,11 +68,11 @@ export default function StageHero({
 
   return (
     <header
-      className="stage stage-grain relative isolate flex min-h-[88svh] flex-col overflow-hidden sm:min-h-[720px] lg:min-h-[min(100svh,820px)]"
+      className="stage stage-grain relative isolate flex flex-col overflow-hidden lg:min-h-[min(100svh,820px)]"
       data-pausable
     >
       {/* Photo */}
-      <div className="hero-photo absolute inset-x-0 top-0 bottom-[26%] -z-20 sm:bottom-[18%] lg:bottom-0 lg:left-auto lg:w-[62%]">
+      <div className="hero-photo absolute inset-x-0 top-0 -z-20 h-[min(125vw,640px)] lg:bottom-0 lg:h-auto lg:left-auto lg:w-[62%]">
         <Image
           src={photo.src}
           alt={photo.alt}
@@ -116,7 +116,7 @@ export default function StageHero({
         </div>
 
         {/* Name and actions, bottom-left */}
-        <div className="mt-auto pb-14 pt-24 sm:pb-16 lg:max-w-[600px] lg:pb-24">
+        <div className="pb-14 pt-[min(78vw,520px)] sm:pb-16 lg:mt-auto lg:pt-24 lg:max-w-[600px] lg:pb-24">
           <div
             className="artist-rise flex flex-wrap items-center gap-3"
             style={rise(1)}
