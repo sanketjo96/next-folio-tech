@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { NextSeo } from "next-seo";
+import { NextSeo } from "@/components/Seo";
 import type { ArtistItem, ArtistProfile, ArtistSection } from "@/lib/data/artist";
 import StageHero from "@/components/artist/StageHero";
 import VideoPlayer from "@/components/artist/VideoPlayer";

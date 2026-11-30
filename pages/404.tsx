@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useEffect } from "react";
-import { NextSeo } from "next-seo";
+import { NextSeo } from "@/components/Seo";
 import { track } from "@/lib/analytics";
 
 /** Not-found page; reports the missing path so broken links show up in analytics. */

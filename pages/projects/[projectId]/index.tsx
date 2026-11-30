@@ -13,7 +13,7 @@ import { MarkdownMetaData } from "@/components/ui/Business/Markdown/MarkDownList
 import MdxContent from "@/components/ui/Business/Markdown/MdxContent";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import { NextSeo } from "next-seo";
+import { NextSeo } from "@/components/Seo";
 import JsonLd from "@/components/JsonLd";
 import { absoluteUrl, articleJsonLd } from "@/lib/seo";
 import ProjectLinks from "@/components/ui/Business/Project/ProjectLinks";

@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { Check, Facebook, Instagram, Play, Share2, type LucideIcon } from "lucide-react";
+import { Check, Play, Share2 } from "lucide-react";
+import { Facebook, Instagram } from "@/components/icons/BrandIcons";
 import { useState } from "react";
 import type { ArtistIcon, ArtistProfile } from "@/lib/data/artist";
 import { track, trackAttrs } from "@/lib/analytics";
 
-const SOCIAL_ICONS: Partial<Record<ArtistIcon, LucideIcon>> = {
+const SOCIAL_ICONS: Partial<Record<ArtistIcon, React.ComponentType<{ className?: string }>>> = {
   instagram: Instagram,
   facebook: Facebook,
 };

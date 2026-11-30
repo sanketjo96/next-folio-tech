@@ -6,7 +6,7 @@ import { MarkdownMetaData } from "@/components/ui/Business/Markdown/MarkDownList
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { useTranslation } from "next-i18next";
 import { PageHeader } from "@/components/ui/Business/PageHeader";
-import { NextSeo } from "next-seo";
+import { NextSeo } from "@/components/Seo";
 import { Paragraphs } from "@/components/ui/Business/Home/Paragraphs";
 
 type PostsPageProps = {

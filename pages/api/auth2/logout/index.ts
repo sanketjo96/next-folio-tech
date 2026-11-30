@@ -1,4 +1,4 @@
-import { serialize } from "cookie";
+import { stringifySetCookie } from "cookie";
 import { NextApiRequest, NextApiResponse } from "next";
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
@@ -12,7 +12,9 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     return res.status(401).json({ message: 'User is not logged in', success: false });
   }
 
-  const cookie = serialize('auth2-token', '', {
+  const cookie = stringifySetCookie({
+    name: 'auth2-token',
+    value: '',
     httpOnly: true,
     secure: true,
     sameSite: 'lax',

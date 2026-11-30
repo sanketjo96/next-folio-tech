@@ -1,6 +1,6 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import * as jose from 'jose'
-import { serialize } from "cookie";
+import { stringifySetCookie } from "cookie";
 import { USER } from "@/lib/data/user";
 import { jwtConfig } from "@/lib/routes/jwtConfig";
 import { isValidPassword } from "@/lib/auth/password";
@@ -26,7 +26,9 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     .setExpirationTime('15m')
     .sign(jwtConfig.secret);
 
-  const cookie = serialize('auth2-token', accessToken, {
+  const cookie = stringifySetCookie({
+    name: 'auth2-token',
+    value: accessToken,
     httpOnly: true,
     secure: true,
     sameSite: 'lax',

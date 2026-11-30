@@ -1,13 +1,14 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { trackAttrs } from "@/lib/analytics";
 import ThemeToggle from "@/components/ui/Business/ThemeToggle";
 
-export const SideControls = () => {
-  const [isMounted, setIsMounted] = useState(false);
+// False during the server render and hydration, true on the client after:
+// the theme is only known in the browser.
+const noSubscribe = () => () => {};
+const useIsClient = () => useSyncExternalStore(noSubscribe, () => true, () => false);
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+export const SideControls = () => {
+  const isMounted = useIsClient();
 
   return (
     <div className="flex items-center gap-2" data-tour="theme-toggle">

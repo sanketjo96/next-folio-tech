@@ -6,7 +6,7 @@ import AppThemeProvider from "@/components/providers/AppThemeProvider";
 import AppHeader from "@/components/ui/Business/AppHeader";
 import AppFooter from "@/components/ui/Business/AppFooter";
 import { Toaster } from "@/components/ui/toaster";
-import { DefaultSeo } from "next-seo";
+import { DefaultSeo } from "@/components/Seo";
 import { UserProvider } from "@/components/providers/UserProvider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { appWithTranslation } from "next-i18next";
