@@ -31,9 +31,14 @@ const nextConfig = {
       go('/cv', '/', 'resume', 'pdf'),
     ];
   },
-  // /api/llms reads the markdown in content/ at request time.
+  // Files read from disk at request time, which tracing can't see:
+  // - /api/llms reads the markdown in content/.
+  // - next-i18next (serverSideTranslations) loads its config and the
+  //   translation JSON. Without them, every ISR re-render on Vercel crashes
+  //   and the stale page is served forever (e.g. /artist shows, posts).
   outputFileTracingIncludes: {
     '/api/llms': ['./content/**/*'],
+    '/**': ['./next-i18next.config.js', './public/locales/**/*.json'],
   },
   async headers() {
     return [
