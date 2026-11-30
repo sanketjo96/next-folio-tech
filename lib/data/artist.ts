@@ -5,7 +5,7 @@
  * To add something, append an item to the right section below.
  */
 import type { StaticImageData } from "next/image";
-import avatar from "@/public/artist/avatar.png";
+import heroStage from "@/public/artist/hero-stage.jpg";
 import standup from "@/public/artist/standup.jpg";
 import kothimbirVadi from "@/public/artist/kothimbir-vadi.jpg";
 
@@ -77,8 +77,8 @@ export type ArtistProfile = {
   roles: string[];
   /** Words that scroll across the marquee strip. */
   marquee: string[];
-  /** Transparent cut-out portrait used in the stage hero. */
-  avatar: StaticImageData;
+  /** Photo banner at the top of the page. */
+  heroPhoto: ArtistHeroPhoto;
   /** Used as the link-preview image when the page is shared. */
   shareImage: { src: string; width: number; height: number; alt: string };
   socials: ArtistSocial[];
@@ -87,6 +87,15 @@ export type ArtistProfile = {
   sections: ArtistSection[];
   /** Page-level copy, so one layout can serve both the full and the acting page. */
   page: ArtistPageCopy;
+};
+
+export type ArtistHeroPhoto = {
+  src: StaticImageData;
+  alt: string;
+  /** CSS object-position: which part of the photo stays in frame on phones. */
+  focus: string;
+  /** The same for the desktop panel (lg and up). */
+  focusLg: string;
 };
 
 export type ArtistPageCopy = {
@@ -143,7 +152,12 @@ export const ARTIST: ArtistProfile = {
   credits: ["Zee Marathi", "ZEE5", "BookMyShow"],
   roles: ["Stand-up comedian", "Storyteller", "Tech enthusiast"],
   marquee: ["Marathi stand-up", "ZEE5", "Chala Hawa Yeu Dya", "Short films", "Podcasts", "Audiobook"],
-  avatar,
+  heroPhoto: {
+    src: heroStage,
+    alt: "Sanket Joshi on stage with a microphone, a full house behind him",
+    focus: "64% 30%",
+    focusLg: "60% 28%",
+  },
   // Banner made by scripts/artist-og.mjs. A fixed public path (not a hashed
   // /_next/static URL) so WhatsApp, LinkedIn and others can cache it reliably.
   shareImage: {

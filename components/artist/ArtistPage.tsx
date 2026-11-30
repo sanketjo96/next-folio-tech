@@ -1,7 +1,9 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { NextSeo } from "@/components/Seo";
 import type { ArtistItem, ArtistProfile, ArtistSection } from "@/lib/data/artist";
 import StageHero from "@/components/artist/StageHero";
+import NextShows from "@/components/artist/NextShows";
+import type { Show } from "@/lib/shows";
 import VideoPlayer from "@/components/artist/VideoPlayer";
 import {
   AudioSection,
@@ -67,7 +69,9 @@ function Credits({ profile }: { profile: ArtistProfile }) {
  * Sticky section menu. Highlights the section being read with a sliding pill;
  * once it sticks to the top it also shows an "SJ" home mark and a booking button.
  */
-function JumpBar({ profile }: { profile: ArtistProfile }) {
+type NavItem = { id: string; short: string };
+
+function JumpBar({ profile, items }: { profile: ArtistProfile; items: NavItem[] }) {
   const [active, setActive] = useState<string | null>(null);
   const [stuck, setStuck] = useState(false);
   const [pill, setPill] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
@@ -85,7 +89,7 @@ function JumpBar({ profile }: { profile: ArtistProfile }) {
 
   // Scroll spy: the section crossing a band just above the middle of the screen.
   useEffect(() => {
-    const els = profile.sections.map((s) => document.getElementById(s.id)).filter((el): el is HTMLElement => !!el);
+    const els = items.map((s) => document.getElementById(s.id)).filter((el): el is HTMLElement => !!el);
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
@@ -94,7 +98,7 @@ function JumpBar({ profile }: { profile: ArtistProfile }) {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [profile.sections]);
+  }, [items]);
 
   const placePill = useCallback(() => {
     const ul = list.current;
@@ -144,7 +148,7 @@ function JumpBar({ profile }: { profile: ArtistProfile }) {
                 aria-hidden
               />
             )}
-            {profile.sections.map((s) => (
+            {items.map((s) => (
               <li key={s.id} className="shrink-0">
                 <a
                   href={`#${s.id}`}
@@ -228,11 +232,15 @@ function useStageObservers(root: React.RefObject<HTMLDivElement | null>) {
 }
 
 /** The artist page layout; `profile` decides the copy and sections. */
-export default function ArtistPage({ profile }: { profile: ArtistProfile }) {
+export default function ArtistPage({ profile, shows = [] }: { profile: ArtistProfile; shows?: Show[] }) {
   const PAGE_URL = `${SITE_URL}${profile.page.path}`;
   const TITLE = profile.page.title;
   const DESCRIPTION = profile.page.description;
   const [playing, setPlaying] = useState<ArtistItem | null>(null);
+  const navItems = useMemo<NavItem[]>(
+    () => [...(shows.length ? [{ id: "shows", short: "Shows" }] : []), ...profile.sections],
+    [shows.length, profile.sections],
+  );
   const root = useRef<HTMLDivElement>(null);
   useStageObservers(root);
 
@@ -261,12 +269,13 @@ export default function ArtistPage({ profile }: { profile: ArtistProfile }) {
       <JsonLd id="artist" data={artistJsonLd(profile)} />
 
       <div ref={root} id="top" className="artist min-h-[100svh]">
-        <StageHero profile={profile} shareUrl={PAGE_URL} shareTitle={TITLE} />
+        <StageHero profile={profile} shareUrl={PAGE_URL} shareTitle={TITLE} nextShow={shows[0]} />
         <Marquee profile={profile} />
         <Credits profile={profile} />
-        <JumpBar profile={profile} />
+        <JumpBar profile={profile} items={navItems} />
 
         <main className="mx-auto flex max-w-6xl flex-col gap-20 px-5 pb-16 pt-10 sm:gap-28 sm:pt-14">
+          <NextShows shows={shows} />
           {profile.sections.map((section, i) => renderSection(section, i + 1, setPlaying))}
         </main>
 
