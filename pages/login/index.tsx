@@ -9,7 +9,7 @@ import { ErrorLine } from "@/components/ui/ErrorLines";
 import { GetStaticProps } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { useTranslation } from "next-i18next";
-import { NextSeo } from "next-seo";
+import { NextSeo } from "@/components/Seo";
 
 export type LoginInputs = z.infer<typeof LoginFormSchema>;
 

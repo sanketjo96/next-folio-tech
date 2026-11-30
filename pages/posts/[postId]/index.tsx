@@ -9,7 +9,7 @@ import { getPostFileContent, getPostFileNames } from "@/lib/data/posts";
 import { MarkdownMetaData } from "@/components/ui/Business/Markdown/MarkDownList";
 import MdxContent from "@/components/ui/Business/Markdown/MdxContent";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import { NextSeo } from "next-seo";
+import { NextSeo } from "@/components/Seo";
 import JsonLd from "@/components/JsonLd";
 import { absoluteUrl, articleJsonLd } from "@/lib/seo";
 import { trackAttrs } from "@/lib/analytics";

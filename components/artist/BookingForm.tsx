@@ -13,7 +13,7 @@ import { sendWeb3Form } from "@/lib/web3forms";
  */
 
 const field =
-  "w-full rounded-xl border-0 bg-[var(--s-bg)] px-4 py-3 text-[15px] text-[var(--s-ink)] placeholder:text-[var(--s-faint)] outline-none ring-1 ring-transparent transition focus:ring-2 focus:ring-[rgba(13,10,9,0.4)] focus:ring-offset-2 focus:ring-offset-[var(--s-amber)]";
+  "w-full rounded-xl border-0 bg-[var(--s-bg)] px-4 py-3 text-[15px] text-[var(--s-ink)] placeholder:text-[var(--s-faint)] outline-hidden ring-1 ring-transparent transition focus:ring-2 focus:ring-[rgba(13,10,9,0.4)] focus:ring-offset-2 focus:ring-offset-[var(--s-amber)]";
 const label = "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.2em]";
 
 function Err({ msg }: { msg?: string }) {

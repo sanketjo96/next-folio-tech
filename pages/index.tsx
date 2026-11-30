@@ -1,4 +1,4 @@
-import { NextSeo } from "next-seo";
+import { NextSeo } from "@/components/Seo";
 import JsonLd from "@/components/JsonLd";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, absoluteUrl, personJsonLd } from "@/lib/seo";
 import { MarkdownMetaData } from "@/components/ui/Business/Markdown/MarkDownList";

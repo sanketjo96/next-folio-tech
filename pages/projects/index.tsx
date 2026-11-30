@@ -6,7 +6,7 @@ import MarkDownListWithFilter from "@/components/ui/Business/Markdown/MarkdownLi
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { useTranslation } from "next-i18next";
 import { PageHeader } from "@/components/ui/Business/PageHeader";
-import { NextSeo } from "next-seo";
+import { NextSeo } from "@/components/Seo";
 
 type ProjectsPageProps = {
   metaList: MarkdownMetaData[];

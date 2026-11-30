@@ -6,7 +6,7 @@ import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { useTranslation } from "next-i18next";
 import { useGetAPI } from "@/hooks/use-get-api";
-import { NextSeo } from "next-seo";
+import { NextSeo } from "@/components/Seo";
 
 export default function Page() {
   const { t } = useTranslation("common");
