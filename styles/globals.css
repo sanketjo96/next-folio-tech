@@ -158,11 +158,8 @@
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Artist side: scoped, always-light link-in-bio theme                 */
-/* ------------------------------------------------------------------ */
 /* ---------------------------------------------------------------------------
- * Artist side (/?artist): a dark comedy-club stage, always dark.
+ * Artist side (/artist): a dark comedy-club stage, always dark.
  * ------------------------------------------------------------------------ */
 .artist {
   --s-bg: #0d0a09;
@@ -210,9 +207,10 @@
   letter-spacing: 0;
 }
 
-.outline-text {
+/* Outlined section numbers (01, 02…). */
+.outline-num {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(247, 239, 229, 0.16);
+  -webkit-text-stroke: 1.5px rgba(255, 200, 97, 0.55);
 }
 
 /* Stage: spotlight cone, curtains, floor glow. */
@@ -229,8 +227,9 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 18%;
-  max-width: 220px;
+  width: 7%;
+  max-width: 96px;
+  opacity: 0.8;
   z-index: -1;
   background:
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0 6px, transparent 6px 22px, rgba(255, 255, 255, 0.05) 22px 26px, transparent 26px 34px),
@@ -247,17 +246,6 @@
 .stage-curtain--right {
   right: 0;
   border-bottom-left-radius: 60% 18%;
-}
-
-.stage-beam {
-  animation: stage-flicker 6s ease-in-out infinite;
-}
-
-@keyframes stage-flicker {
-  0%, 100% { opacity: 1; }
-  48% { opacity: 0.92; }
-  50% { opacity: 0.78; }
-  52% { opacity: 0.95; }
 }
 
 .stage-grain::after {
@@ -281,7 +269,34 @@
   to { transform: translateX(-50%); }
 }
 
-/* Horizontal scroller (section menu). */
+/* Hero cut-out: fades out at the waist so the name shows through below. */
+.figure-fade {
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
+}
+
+/* Looping animations stop while their block is off screen (set by ArtistPage). */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}
+
+/* Sections fade up as they scroll in. Only once JS is running, so nothing
+   stays hidden without it. */
+.artist[data-reveal] .artist-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.artist[data-reveal] .artist-reveal[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Horizontal scrollers (section menu, rails). */
 .reel {
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -369,10 +384,15 @@
   .reveal,
   .artist-rise,
   .figure-rise,
-  .stage-beam,
   .marquee,
   .play-ring,
   .eq span {
     animation: none !important;
+  }
+
+  .artist[data-reveal] .artist-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

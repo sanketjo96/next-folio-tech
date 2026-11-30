@@ -47,10 +47,11 @@ export type ArtistSection = {
   short: string;
   /**
    * "feature": one cinematic card. "videos": stacked rows on phones, a grid on
-   * wider screens; YouTube links play in the page. "audio": listening card.
-   * "links": ticket-style call to action.
+   * wider screens. "rail": a swipeable row of cards. "bento": the first item
+   * large, the rest beside it. YouTube links play in the page.
+   * "audio": listening card. "links": ticket-style call to action.
    */
-  layout: "feature" | "videos" | "audio" | "links";
+  layout: "feature" | "videos" | "rail" | "bento" | "audio" | "links";
   items: ArtistItem[];
   /** Vertical (9:16) show reel: full width on phones, a phone frame beside the feature card on desktop. */
   reel?: ArtistReel;
@@ -70,6 +71,8 @@ export type ArtistProfile = {
   tagline: string;
   /** Short sticker shown near the hero figure. */
   badge: string;
+  /** Quiet "Featured on" strip under the marquee. */
+  credits: string[];
   /** What he does, shown as separate chips in the hero. */
   roles: string[];
   /** Words that scroll across the marquee strip. */
@@ -97,15 +100,14 @@ export type ArtistPageCopy = {
   showHandle: boolean;
   /** Small line above the name. */
   eyebrow: string;
-  /** Big outlined word behind the figure. */
-  heroWord: string;
   /** Main hero button. */
   cta: { label: string; href: string };
+  /** Button that appears in the section menu once it sticks to the top. */
+  navCta: { label: string; href: string };
   /** Footer reads "<footerLead> Sanket". */
   footerLead: string;
 };
 
-/** YouTube's own thumbnail for a video id. */
 const BOOKMYSHOW_URL = "https://in.bookmyshow.com/person/sanket-joshi/2045344";
 
 const MAIN_PORTFOLIO: ArtistItem = {
@@ -115,7 +117,8 @@ const MAIN_PORTFOLIO: ArtistItem = {
   icon: "link",
 };
 
-const yt = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+/** YouTube's 16:9 thumbnail (hqdefault is 4:3 with letterbox bars). */
+const yt = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
 /** Video id and start time (seconds) for a YouTube link, or null for other links. */
 export function youtubeInfo(url: string): { id: string; start: number } | null {
@@ -136,7 +139,8 @@ export const ARTIST: ArtistProfile = {
   name: "Sanket Joshi",
   handle: "@laugh_with_sanket",
   tagline: "Stand-up comedian 🎤 · Tech enthusiast 💻 · Storyteller ✍️",
-  badge: "Laughs await!",
+  badge: "Now on ZEE5",
+  credits: ["Zee Marathi", "ZEE5", "BookMyShow"],
   roles: ["Stand-up comedian", "Storyteller", "Tech enthusiast"],
   marquee: ["Marathi stand-up", "ZEE5", "Chala Hawa Yeu Dya", "Short films", "Podcasts", "Audiobook"],
   avatar,
@@ -161,8 +165,8 @@ export const ARTIST: ArtistProfile = {
     jobTitle: "Stand-up comedian",
     showHandle: true,
     eyebrow: "Live on stage",
-    heroWord: "Laugh",
     cta: { label: "Watch the set", href: "#standup" },
+    navCta: { label: "Book", href: "#work" },
     footerLead: "Laugh with",
   },
   sections: [
@@ -175,7 +179,7 @@ export const ARTIST: ArtistProfile = {
       reel: {
         title: "Stand-up show reel",
         src: "/artist/showreel.mp4",
-        poster: "/artist/showreel-poster.jpg",
+        poster: "/artist/showreel-stage.jpg",
       },
       items: [
         {
@@ -189,9 +193,9 @@ export const ARTIST: ArtistProfile = {
     {
       id: "mhj",
       title: "MHJ",
-      kicker: "Episodes",
+      kicker: "Maharashtrachi Hasyajatra",
       short: "MHJ",
-      layout: "videos",
+      layout: "rail",
       items: [
         { title: "With Sameer Chaugule", url: "https://youtu.be/eVhV3SaS3ew?t=120", thumbnail: yt("eVhV3SaS3ew") },
         { title: "With Isha Day", url: "https://youtu.be/oGhoPgLUTAg?t=37", thumbnail: yt("oGhoPgLUTAg") },
@@ -203,7 +207,7 @@ export const ARTIST: ArtistProfile = {
       title: "चला हवा येऊ द्या",
       kicker: "On Zee Marathi",
       short: "Chala Hawa Yeu Dya",
-      layout: "videos",
+      layout: "rail",
       items: [
         {
           title: "'सेलिब्रिटी चड्डीवाला'",
@@ -230,7 +234,7 @@ export const ARTIST: ArtistProfile = {
       title: "Short films & videos",
       kicker: "On screen",
       short: "Films",
-      layout: "videos",
+      layout: "bento",
       items: [
         { title: "At Crosswalks", subtitle: "Short film", url: "https://www.youtube.com/watch?v=6BViLAov99I", thumbnail: yt("6BViLAov99I") },
         { title: "Beyond Prejudice", subtitle: "Team Kalaad", url: "https://www.youtube.com/watch?v=8uI0L9hkHU0", thumbnail: yt("8uI0L9hkHU0") },
@@ -281,7 +285,7 @@ export const ARTIST: ArtistProfile = {
     {
       id: "work",
       title: "Work & bookings",
-      kicker: "Book the show",
+      kicker: "Shows & collabs",
       short: "Bookings",
       layout: "links",
       items: [
@@ -307,7 +311,8 @@ const ACTING_SECTIONS = ["mhj", "chyd", "films", "podcasts", "audio"];
 
 export const ARTIST_ACTING: ArtistProfile = {
   ...ARTIST,
-  badge: "Action!",
+  badge: "Open for casting",
+  credits: ["Zee Marathi", "YouTube", "Google Play Books"],
   roles: ["Actor", "Storyteller"],
   marquee: ["Zee Marathi", "Chala Hawa Yeu Dya", "MHJ", "Short films", "Podcasts", "Audiobook"],
   // Made by scripts/artist-og.mjs, like the main banner.
@@ -326,8 +331,8 @@ export const ARTIST_ACTING: ArtistProfile = {
     jobTitle: "Actor",
     showHandle: false,
     eyebrow: "On screen",
-    heroWord: "Action",
     cta: { label: "Watch my work", href: `#${ACTING_SECTIONS[0]}` },
+    navCta: { label: "Contact", href: "#contact" },
     footerLead: "Cast",
   },
   sections: [
