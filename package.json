@@ -33,7 +33,7 @@
     "gray-matter": "^4.0.3",
     "i18next": "^27.2.10",
     "i18next-fs-backend": "^2.6.12",
-    "jose": "^6.2.18",
+    "jose": "^6.2.19",
     "lucide-react": "^1.84.0",
     "next": "^16.4.6",
     "next-i18next": "^15.4.3",
