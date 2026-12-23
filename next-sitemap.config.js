@@ -5,6 +5,8 @@
  * @type {import('next-sitemap').IConfig}
  */
 const PRIVATE = ['/login', '/dashboard', '/api/*'];
+// Shared by link with casting directors only (the page is also noindex).
+const UNLISTED = ['/artist/auditions'];
 
 // AI crawlers and agents, allowed explicitly so the intent is unambiguous.
 const AI_AGENTS = [
@@ -30,7 +32,7 @@ const AI_AGENTS = [
 module.exports = {
   siteUrl: 'https://www.techsanket.in',
   generateRobotsTxt: true,
-  exclude: [...PRIVATE, '/fr', '/fr/*', '/nl', '/nl/*'],
+  exclude: [...PRIVATE, ...UNLISTED, '/fr', '/fr/*', '/nl', '/nl/*'],
   transform: async (config, path) => ({
     loc: path,
     changefreq: path === '/' || path === '/artist' ? 'weekly' : 'monthly',
