@@ -43,3 +43,15 @@ export function Facebook(props: IconProps) {
     </Outline>
   );
 }
+
+/** SoundCloud: a cloud with the brand's vertical bars on its left. */
+export function SoundCloud(props: IconProps) {
+  return (
+    <Outline {...props}>
+      <path d="M11 8.5a5 5 0 0 1 9 3 3 3 0 0 1-1 5.5H11z" />
+      <line x1="8" x2="8" y1="10" y2="17" />
+      <line x1="5" x2="5" y1="12" y2="17" />
+      <line x1="2" x2="2" y1="14" y2="17" />
+    </Outline>
+  );
+}

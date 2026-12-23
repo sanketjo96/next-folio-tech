@@ -12,6 +12,7 @@ import kothimbirVadi from "@/public/artist/kothimbir-vadi.jpg";
 export type ArtistIcon =
   | "instagram"
   | "facebook"
+  | "soundcloud"
   | "youtube"
   | "play"
   | "headphones"
@@ -119,6 +120,13 @@ export type ArtistPageCopy = {
 
 const BOOKMYSHOW_URL = "https://in.bookmyshow.com/person/sanket-joshi/2045344";
 
+/** Music on SoundCloud. `trackId` is SoundCloud's numeric id, used by its embedded player. */
+export const SOUNDCLOUD = {
+  profile: "https://soundcloud.com/user594295585",
+  handle: "vibe_with_sanket",
+  latest: { title: "Tu", url: "https://soundcloud.com/user594295585/tu-1", trackId: "2455033806" },
+};
+
 const MAIN_PORTFOLIO: ArtistItem = {
   title: "Main portfolio",
   subtitle: "Work bio on Canva",
@@ -169,6 +177,7 @@ export const ARTIST: ArtistProfile = {
   socials: [
     { name: "Instagram", url: "https://instagram.com/laugh_with_sanket", icon: "instagram" },
     { name: "Facebook", url: "https://www.facebook.com/sanket.joshi.121", icon: "facebook" },
+    { name: "SoundCloud", url: SOUNDCLOUD.profile, icon: "soundcloud" },
   ],
   profiles: [BOOKMYSHOW_URL],
   page: {

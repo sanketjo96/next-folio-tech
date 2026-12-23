@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Check, Play, Share2, Ticket } from "lucide-react";
-import { Facebook, Instagram } from "@/components/icons/BrandIcons";
+import { Facebook, Instagram, SoundCloud } from "@/components/icons/BrandIcons";
 import { useState } from "react";
 import type { ArtistIcon, ArtistProfile } from "@/lib/data/artist";
 import { formatShowDate, type Show } from "@/lib/shows";
@@ -11,6 +11,7 @@ const SOCIAL_ICONS: Partial<
 > = {
   instagram: Instagram,
   facebook: Facebook,
+  soundcloud: SoundCloud,
 };
 
 const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
