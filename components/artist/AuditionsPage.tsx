@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Share2 } fro
 import { NextSeo } from "@/components/Seo";
 import { playerUrl, thumbnailUrl, viewUrl, AUDITIONS_FOLDER_URL, type Audition } from "@/lib/auditions";
 import { track, trackAttrs } from "@/lib/analytics";
+import { ARTIST_PHOTOS } from "@/lib/data/artist";
+import PhotoGallery from "@/components/artist/PhotoGallery";
 
 const SITE_URL = "https://www.techsanket.in";
 const PATH = "/artist/auditions";
@@ -208,6 +210,8 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement)?.closest?.("input,textarea")) return;
+      // The photo viewer uses the same keys while it is open.
+      if (document.querySelector('[role="dialog"]')) return;
       if (e.key === "ArrowRight" && active < auditions.length - 1) select(active + 1);
       if (e.key === "ArrowLeft" && active > 0) select(active - 1);
     };
@@ -283,6 +287,14 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
               Watch them on Google Drive <ArrowUpRight className="size-4" />
             </a>
           )}
+
+          <section id="photos" aria-labelledby="photos-title" className="scroll-mt-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--s-amber)]">{ARTIST_PHOTOS.kicker}</p>
+            <h2 id="photos-title" className="poster mt-2 mb-7 text-[clamp(2.5rem,8vw,4rem)] !leading-[0.9]">
+              {ARTIST_PHOTOS.title}
+            </h2>
+            <PhotoGallery section={ARTIST_PHOTOS} />
+          </section>
         </main>
 
         <footer className="border-t border-[var(--s-line)]">
