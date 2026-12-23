@@ -50,7 +50,7 @@ export type ArtistSection = {
    * "feature": one cinematic card. "videos": stacked rows on phones, a grid on
    * wider screens. "rail": a swipeable row of cards. "bento": the first item
    * large, the rest beside it. YouTube links play in the page.
-   * "audio": listening card. "links": ticket-style call to action.
+   * "audio": listening card; SoundCloud links get SoundCloud's player. "links": ticket-style call to action.
    */
   layout: "feature" | "videos" | "rail" | "bento" | "audio" | "links";
   items: ArtistItem[];
@@ -120,12 +120,8 @@ export type ArtistPageCopy = {
 
 const BOOKMYSHOW_URL = "https://in.bookmyshow.com/person/sanket-joshi/2045344";
 
-/** Music on SoundCloud. `trackId` is SoundCloud's numeric id, used by its embedded player. */
-export const SOUNDCLOUD = {
-  profile: "https://soundcloud.com/user594295585",
-  handle: "vibe_with_sanket",
-  latest: { title: "Tu", url: "https://soundcloud.com/user594295585/tu-1", trackId: "2455033806" },
-};
+/** Music on SoundCloud (vibe_with_sanket). */
+const SOUNDCLOUD_PROFILE = "https://soundcloud.com/user594295585";
 
 const MAIN_PORTFOLIO: ArtistItem = {
   title: "Main portfolio",
@@ -177,7 +173,7 @@ export const ARTIST: ArtistProfile = {
   socials: [
     { name: "Instagram", url: "https://instagram.com/laugh_with_sanket", icon: "instagram" },
     { name: "Facebook", url: "https://www.facebook.com/sanket.joshi.121", icon: "facebook" },
-    { name: "SoundCloud", url: SOUNDCLOUD.profile, icon: "soundcloud" },
+    { name: "SoundCloud", url: SOUNDCLOUD_PROFILE, icon: "soundcloud" },
   ],
   profiles: [BOOKMYSHOW_URL],
   page: {
@@ -297,6 +293,12 @@ export const ARTIST: ArtistProfile = {
       short: "Audio",
       layout: "audio",
       items: [
+        // SoundCloud tracks play in the page (see AudioSection).
+        {
+          title: "Tu",
+          subtitle: "Latest track · SoundCloud",
+          url: "https://soundcloud.com/user594295585/tu-1",
+        },
         {
           title: "Kothimbir Vadi: A short story",
           subtitle: "Audiobook · Google Play",

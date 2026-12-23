@@ -391,12 +391,59 @@ export function BentoSection({ section, index, onPlay }: PlayableProps) {
 /** Fixed, decorative waveform heights (no randomness, so SSR matches). */
 const WAVE = Array.from({ length: 56 }, (_, i) => 0.2 + 0.8 * Math.abs(Math.sin(i * 0.62) * Math.cos(i * 0.21)));
 
+const isSoundCloud = (url: string) => /^https:\/\/(www\.)?soundcloud\.com\//.test(url);
+
+/** A SoundCloud track, playable in the page, with a link to the artist profile. */
+function SoundCloudCard({ item }: { item: ArtistItem }) {
+  const profile = new URL(item.url).origin + "/" + new URL(item.url).pathname.split("/")[1];
+  const embed =
+    "https://w.soundcloud.com/player/?url=" +
+    encodeURIComponent(item.url) +
+    "&color=%23ff6b2c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true";
+  return (
+    <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[var(--s-card)] to-[var(--s-bg-2)] ring-1 ring-[var(--s-line)]" data-pausable>
+      <div className="flex flex-wrap items-end justify-between gap-4 p-4 sm:p-5">
+        <div className="min-w-0">
+          <span className="eq flex h-6 items-end gap-1" aria-hidden>
+            <span className="h-full" />
+            <span className="h-full" />
+            <span className="h-full" />
+            <span className="h-full" />
+            <span className="h-full" />
+          </span>
+          <p className={"poster mt-3 text-[clamp(1.9rem,6vw,3rem)] " + (isMarathi(item.title) ? "marathi" : "")}>{item.title}</p>
+          {item.subtitle && <p className="mt-2 text-sm text-[var(--s-muted)]">{item.subtitle}</p>}
+        </div>
+        <a
+          href={profile}
+          target="_blank"
+          rel="noopener noreferrer"
+          {...trackAttrs("Open: SoundCloud profile", { section: "Audio" })}
+          className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--s-amber)] px-5 text-sm font-bold text-[var(--s-bg)] transition-transform hover:-translate-y-0.5"
+        >
+          More on SoundCloud <ArrowUpRight className="size-4" />
+        </a>
+      </div>
+      <iframe
+        className="block h-[240px] w-full sm:h-[300px]"
+        src={embed}
+        title={`${item.title} on SoundCloud`}
+        allow="autoplay; encrypted-media"
+        loading="lazy"
+      />
+    </div>
+  );
+}
+
 export function AudioSection({ section, index }: SectionProps) {
   return (
     <SectionShell section={section} index={index}>
       <ul className="grid gap-4">
         {section.items.map((item) => (
           <li key={item.url}>
+            {isSoundCloud(item.url) ? (
+              <SoundCloudCard item={item} />
+            ) : (
             <a
               href={item.url}
               target="_blank"
@@ -438,6 +485,7 @@ export function AudioSection({ section, index }: SectionProps) {
                 </span>
               </span>
             </a>
+            )}
           </li>
         ))}
       </ul>

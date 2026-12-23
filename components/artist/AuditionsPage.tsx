@@ -3,15 +3,13 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Share2 } from "lucide-react";
 import { NextSeo } from "@/components/Seo";
-import { SoundCloud } from "@/components/icons/BrandIcons";
-import { SOUNDCLOUD } from "@/lib/data/artist";
 import { playerUrl, thumbnailUrl, viewUrl, AUDITIONS_FOLDER_URL, type Audition } from "@/lib/auditions";
 import { track, trackAttrs } from "@/lib/analytics";
 
 const SITE_URL = "https://www.techsanket.in";
 const PATH = "/artist/auditions";
 const TITLE = "Sanket Joshi · Audition tapes";
-const DESCRIPTION = "Audition tapes from actor Sanket Joshi, with his latest music.";
+const DESCRIPTION = "Audition tapes from actor Sanket Joshi.";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const isVertical = (a: Audition) => a.aspect < 1;
@@ -180,50 +178,10 @@ function Playlist({ auditions, active, onSelect }: { auditions: Audition[]; acti
   );
 }
 
-function Music() {
-  const embed =
-    "https://w.soundcloud.com/player/?url=" +
-    encodeURIComponent(`https://api.soundcloud.com/tracks/${SOUNDCLOUD.latest.trackId}`) +
-    "&color=%23ff6b2c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true";
-  return (
-    <section id="music" className="scroll-mt-24">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--s-amber)]">Also composing</p>
-          <h2 className="poster mt-1.5 text-[clamp(2.2rem,8vw,3.75rem)]">Latest track</h2>
-        </div>
-        <a
-          href={SOUNDCLOUD.profile}
-          target="_blank"
-          rel="noopener noreferrer"
-          {...trackAttrs("Auditions: SoundCloud profile")}
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--s-orange)] px-5 text-sm font-bold text-[var(--s-bg)] transition-transform hover:-translate-y-0.5"
-        >
-          <SoundCloud className="size-4" /> More on SoundCloud
-        </a>
-      </div>
-      <div className="overflow-hidden rounded-3xl bg-[var(--s-card)] ring-1 ring-[var(--s-line)]">
-        <iframe
-          className="block h-[300px] w-full sm:h-[360px]"
-          src={embed}
-          title={`${SOUNDCLOUD.latest.title} by ${SOUNDCLOUD.handle} on SoundCloud`}
-          allow="autoplay; encrypted-media"
-          loading="lazy"
-        />
-      </div>
-      <p className="mt-3 text-sm text-[var(--s-muted)]">
-        <a href={SOUNDCLOUD.latest.url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--s-ink)]">
-          &ldquo;{SOUNDCLOUD.latest.title}&rdquo;
-        </a>{" "}
-        by {SOUNDCLOUD.handle}
-      </p>
-    </section>
-  );
-}
 
 /**
- * Audition tapes from the Drive folder, in a player with a playlist, plus the
- * latest track. `?tape=<Drive file id>` opens that tape directly.
+ * Audition tapes from the Drive folder, in a player with a playlist.
+ * `?tape=<Drive file id>` opens that tape directly.
  */
 export default function AuditionsPage({ auditions }: { auditions: Audition[] }) {
   // The tape the visitor picked, else the one named in the link (?tape=<Drive id>), else the first.
@@ -325,7 +283,6 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
               Watch them on Google Drive <ArrowUpRight className="size-4" />
             </a>
           )}
-          <Music />
         </main>
 
         <footer className="border-t border-[var(--s-line)]">
