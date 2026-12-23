@@ -346,8 +346,8 @@ export const ARTIST: ArtistProfile = {
  */
 const ACTING_SECTIONS = ["mhj", "chyd", "films", "podcasts", "audio"];
 
-/** Photo album: looks, expressions and angles for casting. */
-const PHOTOS: ArtistSection = {
+/** Photo album for casting (shown on /artist/auditions): looks, expressions and angles. */
+export const ARTIST_PHOTOS: ArtistSection = {
   id: "photos",
   title: "Photos",
   kicker: "Looks & expressions",
@@ -389,12 +389,11 @@ export const ARTIST_ACTING: ArtistProfile = {
     jobTitle: "Actor",
     showHandle: false,
     eyebrow: "On screen",
-    cta: { label: "See my looks", href: "#photos" },
+    cta: { label: "Watch my work", href: `#${ACTING_SECTIONS[0]}` },
     navCta: { label: "Contact", href: "#contact" },
     footerLead: "Cast",
   },
   sections: [
-    PHOTOS,
     ...ARTIST.sections.filter((s) => ACTING_SECTIONS.includes(s.id)),
     {
       id: "contact",
