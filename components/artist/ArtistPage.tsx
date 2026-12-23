@@ -9,6 +9,7 @@ import {
   AudioSection,
   BentoSection,
   FeatureSection,
+  GallerySection,
   LinksSection,
   RailSection,
   VideoSection,
@@ -193,6 +194,10 @@ function renderSection(section: ArtistSection, index: number, onPlay: (item: Art
       return <BentoSection key={section.id} section={section} index={index} onPlay={onPlay} />;
     case "audio":
       return <AudioSection key={section.id} section={section} index={index} />;
+    case "gallery":
+      return (
+        <GallerySection key={section.id} section={section} index={index} />
+      );
     case "links":
       return <LinksSection key={section.id} section={section} index={index} />;
   }

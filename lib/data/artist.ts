@@ -8,6 +8,17 @@ import type { StaticImageData } from "next/image";
 import heroStage from "@/public/artist/hero-stage.jpg";
 import standup from "@/public/artist/standup.jpg";
 import kothimbirVadi from "@/public/artist/kothimbir-vadi.jpg";
+// Acting portfolio album (studio shoot, green screen replaced with studio backdrops).
+import photo01 from "@/public/artist/photos/sanket-joshi-01-curious.jpg";
+import photo02 from "@/public/artist/photos/sanket-joshi-02-attitude.jpg";
+import photo03 from "@/public/artist/photos/sanket-joshi-03-quiet-storm.jpg";
+import photo04 from "@/public/artist/photos/sanket-joshi-04-pure-joy.jpg";
+import photo05 from "@/public/artist/photos/sanket-joshi-05-traditional.jpg";
+import photo06 from "@/public/artist/photos/sanket-joshi-06-comic-timing.jpg";
+import photo07 from "@/public/artist/photos/sanket-joshi-07-cool-confidence.jpg";
+import photo08 from "@/public/artist/photos/sanket-joshi-08-easy-going.jpg";
+import photo09 from "@/public/artist/photos/sanket-joshi-09-the-musician.jpg";
+import photo10 from "@/public/artist/photos/sanket-joshi-10-brooding.jpg";
 
 export type ArtistIcon =
   | "instagram"
@@ -50,9 +61,10 @@ export type ArtistSection = {
    * "feature": one cinematic card. "videos": stacked rows on phones, a grid on
    * wider screens. "rail": a swipeable row of cards. "bento": the first item
    * large, the rest beside it. YouTube links play in the page.
-   * "audio": listening card; SoundCloud links get SoundCloud's player. "links": ticket-style call to action.
+   * "audio": listening card; SoundCloud links get SoundCloud's player.
+   * "gallery": photo album with a full-screen viewer (items need a thumbnail). "links": ticket-style call to action.
    */
-  layout: "feature" | "videos" | "rail" | "bento" | "audio" | "links";
+  layout: "feature" | "videos" | "rail" | "bento" | "audio" | "links" | "gallery";
   items: ArtistItem[];
   /** Vertical (9:16) show reel: full width on phones, a phone frame beside the feature card on desktop. */
   reel?: ArtistReel;
@@ -334,6 +346,27 @@ export const ARTIST: ArtistProfile = {
  */
 const ACTING_SECTIONS = ["mhj", "chyd", "films", "podcasts", "audio"];
 
+/** Photo album: looks, expressions and angles for casting. */
+const PHOTOS: ArtistSection = {
+  id: "photos",
+  title: "Photos",
+  kicker: "Looks & expressions",
+  short: "Photos",
+  layout: "gallery",
+  items: [
+        { title: "Curious", subtitle: "Close-up", url: "/artist/photos/sanket-joshi-01-curious.jpg", thumbnail: photo01 },
+        { title: "Attitude", subtitle: "Full length", url: "/artist/photos/sanket-joshi-02-attitude.jpg", thumbnail: photo02 },
+        { title: "Quiet storm", subtitle: "Close-up", url: "/artist/photos/sanket-joshi-03-quiet-storm.jpg", thumbnail: photo03 },
+        { title: "Pure joy", subtitle: "Close-up", url: "/artist/photos/sanket-joshi-04-pure-joy.jpg", thumbnail: photo04 },
+        { title: "Traditional", subtitle: "Full length", url: "/artist/photos/sanket-joshi-05-traditional.jpg", thumbnail: photo05 },
+        { title: "Comic timing", subtitle: "Close-up", url: "/artist/photos/sanket-joshi-06-comic-timing.jpg", thumbnail: photo06 },
+        { title: "Cool confidence", subtitle: "Mid shot", url: "/artist/photos/sanket-joshi-07-cool-confidence.jpg", thumbnail: photo07 },
+        { title: "Easy going", subtitle: "Three-quarter", url: "/artist/photos/sanket-joshi-08-easy-going.jpg", thumbnail: photo08 },
+        { title: "The musician", subtitle: "Mid shot", url: "/artist/photos/sanket-joshi-09-the-musician.jpg", thumbnail: photo09 },
+        { title: "Brooding", subtitle: "Three-quarter", url: "/artist/photos/sanket-joshi-10-brooding.jpg", thumbnail: photo10 },
+  ],
+};
+
 export const ARTIST_ACTING: ArtistProfile = {
   ...ARTIST,
   badge: "Open for casting",
@@ -356,11 +389,12 @@ export const ARTIST_ACTING: ArtistProfile = {
     jobTitle: "Actor",
     showHandle: false,
     eyebrow: "On screen",
-    cta: { label: "Watch my work", href: `#${ACTING_SECTIONS[0]}` },
+    cta: { label: "See my looks", href: "#photos" },
     navCta: { label: "Contact", href: "#contact" },
     footerLead: "Cast",
   },
   sections: [
+    PHOTOS,
     ...ARTIST.sections.filter((s) => ACTING_SECTIONS.includes(s.id)),
     {
       id: "contact",
