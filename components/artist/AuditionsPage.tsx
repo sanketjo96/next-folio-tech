@@ -242,9 +242,8 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
           <div className="relative z-10 mx-auto max-w-6xl px-5 pb-10 pt-5 sm:pb-14">
             <div className="artist-rise flex items-center justify-between">
               {/* Full page load: the acting page has its own data. */}
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
-                href="/artist/acting"
+                href={router.query.root === "1" ? "/artist?root=1" : "/artist/acting"}
                 {...trackAttrs("Auditions: Back to acting page")}
                 className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--s-line)] bg-black/30 px-4 text-sm font-semibold backdrop-blur transition-colors hover:border-[var(--s-amber)]"
               >
