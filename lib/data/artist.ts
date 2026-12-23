@@ -19,7 +19,6 @@ import photo07 from "@/public/artist/photos/sanket-joshi-07-cool-confidence.jpg"
 import photo08 from "@/public/artist/photos/sanket-joshi-08-easy-going.jpg";
 import photo09 from "@/public/artist/photos/sanket-joshi-09-the-musician.jpg";
 import photo10 from "@/public/artist/photos/sanket-joshi-10-brooding.jpg";
-import photo11 from "@/public/artist/photos/sanket-joshi-11-caught-off-guard.jpg";
 import photo12 from "@/public/artist/photos/sanket-joshi-12-big-reveal.jpg";
 import photo13 from "@/public/artist/photos/sanket-joshi-13-showtime.jpg";
 import photo14 from "@/public/artist/photos/sanket-joshi-14-charmer.jpg";
@@ -390,7 +389,6 @@ export const ARTIST_PHOTOS: ArtistSection = {
         { title: "Easy going", subtitle: "Three-quarter", url: "/artist/photos/sanket-joshi-08-easy-going.jpg", thumbnail: photo08 },
         { title: "The musician", subtitle: "Mid shot", url: "/artist/photos/sanket-joshi-09-the-musician.jpg", thumbnail: photo09 },
         { title: "Brooding", subtitle: "Three-quarter", url: "/artist/photos/sanket-joshi-10-brooding.jpg", thumbnail: photo10 },
-        { title: "Caught off guard", subtitle: "Seated", url: "/artist/photos/sanket-joshi-11-caught-off-guard.jpg", thumbnail: photo11 },
         { title: "Big reveal", subtitle: "Seated", url: "/artist/photos/sanket-joshi-12-big-reveal.jpg", thumbnail: photo12 },
         { title: "Showtime", subtitle: "Full length", url: "/artist/photos/sanket-joshi-13-showtime.jpg", thumbnail: photo13 },
         { title: "Charmer", subtitle: "Full length", url: "/artist/photos/sanket-joshi-14-charmer.jpg", thumbnail: photo14 },
