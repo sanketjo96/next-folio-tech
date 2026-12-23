@@ -5,13 +5,97 @@ import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Share2 } fro
 import { NextSeo } from "@/components/Seo";
 import { playerUrl, thumbnailUrl, viewUrl, AUDITIONS_FOLDER_URL, type Audition } from "@/lib/auditions";
 import { track, trackAttrs } from "@/lib/analytics";
-import { ARTIST_PHOTOS } from "@/lib/data/artist";
+import { ARTIST_PHOTOS, CASTING_PROFILE } from "@/lib/data/artist";
 import PhotoGallery from "@/components/artist/PhotoGallery";
 
 const SITE_URL = "https://www.techsanket.in";
 const PATH = "/artist/auditions";
-const TITLE = "Sanket Joshi · Audition tapes";
-const DESCRIPTION = "Audition tapes from actor Sanket Joshi.";
+const TITLE = "Sanket Joshi · Casting profile";
+const DESCRIPTION = "Actor Sanket Joshi: about, photos and audition tapes.";
+
+const TABS = [
+  { id: "about", label: "About" },
+  { id: "photos", label: "Photos" },
+  { id: "tapes", label: "Tapes" },
+] as const;
+type TabId = (typeof TABS)[number]["id"];
+const isTab = (v: unknown): v is TabId => TABS.some((t) => t.id === v);
+
+function About({ onOpen, photos, tapes }: { onOpen: (t: TabId) => void; photos: number; tapes: number }) {
+  const portrait = ARTIST_PHOTOS.items[0];
+  const p = CASTING_PROFILE;
+  return (
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,400px)_1fr] lg:items-center lg:gap-16">
+      {portrait?.thumbnail && (
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[400px] overflow-hidden rounded-3xl ring-1 ring-[var(--s-line)] shadow-[0_40px_90px_-40px_rgba(255,107,44,0.45)]">
+          <Image
+            src={portrait.thumbnail}
+            alt="Sanket Joshi, portrait"
+            fill
+            priority
+            placeholder="blur"
+            sizes="(min-width: 1024px) 400px, 100vw"
+            className="object-cover object-top"
+          />
+        </div>
+      )}
+      <div>
+        <h2 className="poster text-[clamp(2.5rem,7vw,4.5rem)] !leading-[0.9]">{p.headline}</h2>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--s-ink)]/85 sm:text-lg">{p.intro}</p>
+
+        <dl className="mt-7 grid max-w-2xl grid-cols-3 gap-3">
+          {p.facts.map((f) => (
+            <div key={f.label} className="rounded-2xl border border-[var(--s-line)] bg-[var(--s-card)] px-4 py-3">
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--s-muted)]">{f.label}</dt>
+              <dd className="mt-1 text-sm font-bold sm:text-base">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 className="mt-9 text-xs font-semibold uppercase tracking-[0.3em] text-[var(--s-amber)]">Seen on</h3>
+        <ul className="mt-3 max-w-2xl divide-y divide-[var(--s-line)] border-y border-[var(--s-line)]">
+          {p.credits.map((c) => (
+            <li key={c.what} className="flex items-baseline justify-between gap-4 py-3">
+              <span className="font-semibold">{c.what}</span>
+              <span className="shrink-0 text-sm text-[var(--s-muted)]">{c.where}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => onOpen("photos")}
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--s-orange)] px-5 font-bold text-[var(--s-bg)] transition-transform hover:-translate-y-0.5"
+          >
+            See photos · {photos}
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpen("tapes")}
+            className="inline-flex h-12 items-center gap-2 rounded-full border border-[var(--s-amber)] px-5 font-bold text-[var(--s-amber)] transition-colors hover:bg-[var(--s-amber)] hover:text-[var(--s-bg)]"
+          >
+            Watch tapes · {tapes}
+          </button>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {p.contact.map((c) => (
+            <a
+              key={c.label}
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              {...trackAttrs(`Auditions: ${c.label}`)}
+              className="inline-flex items-center gap-1 text-[var(--s-muted)] underline-offset-4 transition-colors hover:text-[var(--s-ink)] hover:underline"
+            >
+              {c.label} <ArrowUpRight className="size-3.5" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const isVertical = (a: Audition) => a.aspect < 1;
@@ -193,6 +277,21 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
   const active = picked ?? Math.max(linked, 0);
   const current = auditions[active];
 
+  // Tab: the visitor's pick, else ?tab=, else Tapes when the link names a tape, else About.
+  const [tabPicked, setTabPicked] = useState<TabId | null>(null);
+  const tab: TabId =
+    tabPicked ?? (isTab(router.query.tab) ? router.query.tab : router.query.tape ? "tapes" : "about");
+  const openTab = useCallback((t: TabId) => {
+    setTabPicked(t);
+    track("Auditions: Open tab", { tab: t });
+    const url = new URL(window.location.href);
+    if (t === "about") url.searchParams.delete("tab");
+    else url.searchParams.set("tab", t);
+    if (t !== "tapes") url.searchParams.delete("tape");
+    window.history.replaceState(window.history.state, "", url);
+    document.getElementById("tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
   const select = useCallback(
     (i: number) => {
       const next = Math.max(0, Math.min(auditions.length - 1, i));
@@ -200,6 +299,7 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
       track("Auditions: Play tape", { title: auditions[next].title });
       // Shareable link to this tape, by its Drive id so it survives new uploads.
       const url = new URL(window.location.href);
+      url.searchParams.set("tab", "tapes");
       if (next === 0) url.searchParams.delete("tape");
       else url.searchParams.set("tape", auditions[next].id);
       window.history.replaceState(window.history.state, "", url);
@@ -208,6 +308,7 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
   );
   // Arrow keys step through the tapes (not while typing or inside the player).
   useEffect(() => {
+    if (tab !== "tapes") return;
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement)?.closest?.("input,textarea")) return;
       // The photo viewer uses the same keys while it is open.
@@ -217,7 +318,7 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active, auditions.length, select]);
+  }, [tab, active, auditions.length, select]);
 
   return (
     <>
@@ -252,47 +353,86 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
               <CopyLink />
             </div>
             <p className="artist-rise mt-12 text-xs font-semibold uppercase tracking-[0.3em] text-[var(--s-amber)] sm:mt-16" style={{ "--i": 1 } as React.CSSProperties}>
-              Sanket Joshi · Actor
+              Casting profile
             </p>
             <h1
               className="poster artist-rise mt-3 text-[clamp(3.75rem,17vw,8rem)] !leading-[0.8] drop-shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
               style={{ "--i": 2 } as React.CSSProperties}
             >
-              Audition <span className="text-[var(--s-orange)]">tapes</span>
+              Sanket <span className="text-[var(--s-orange)]">Joshi</span>
             </h1>
-            <p className="artist-rise mt-5 max-w-xl text-sm text-[var(--s-ink)]/80 sm:text-base" style={{ "--i": 3 } as React.CSSProperties}>
+          </div>
+        </header>
+
+        {/* Tabs */}
+        <nav id="tabs" className="sticky top-0 z-30 scroll-mt-0 border-b border-[var(--s-line)] bg-[var(--s-bg)]/85 backdrop-blur-md">
+          <div role="tablist" aria-label="Casting profile" className="mx-auto flex max-w-6xl gap-1 px-5 py-3">
+            {TABS.map((t, i) => {
+              const count = t.id === "photos" ? ARTIST_PHOTOS.items.length : t.id === "tapes" ? auditions.length : null;
+              const on = tab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  id={`tab-${t.id}`}
+                  aria-selected={on}
+                  aria-controls={`panel-${t.id}`}
+                  onClick={() => openTab(t.id)}
+                  className={
+                    "inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-bold transition-colors sm:px-5 sm:text-base " +
+                    (on ? "bg-[var(--s-orange)] text-[var(--s-bg)]" : "text-[var(--s-muted)] hover:bg-white/5 hover:text-[var(--s-ink)]")
+                  }
+                >
+                  <span className={"hidden tabular-nums sm:inline " + (on ? "opacity-70" : "text-[var(--s-faint)]")}>{pad(i + 1)}</span>
+                  {t.label}
+                  {count !== null && count > 0 && (
+                    <span className={"rounded-full px-1.5 text-xs tabular-nums " + (on ? "bg-black/15" : "bg-white/10")}>{count}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        <main className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:pt-14">
+          <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden={tab !== "about"}>
+            <About onOpen={openTab} photos={ARTIST_PHOTOS.items.length} tapes={auditions.length} />
+          </section>
+
+          <section role="tabpanel" id="panel-photos" aria-labelledby="tab-photos" hidden={tab !== "photos"}>
+            <p className="mb-6 text-sm text-[var(--s-muted)] sm:text-base">
+              {ARTIST_PHOTOS.items.length} looks and expressions. Tap a photo to see it full screen.
+            </p>
+            <PhotoGallery section={ARTIST_PHOTOS} />
+          </section>
+
+          <section role="tabpanel" id="panel-tapes" aria-labelledby="tab-tapes" hidden={tab !== "tapes"}>
+            <p className="mb-6 text-sm text-[var(--s-muted)] sm:text-base">
               {auditions.length
                 ? `${auditions.length} tape${auditions.length === 1 ? "" : "s"}. Pick one from the list`
                 : "The tapes are loading. Please check back in a minute."}
               {auditions.length > 1 && <span className="hidden lg:inline">, or use ← → to step through</span>}
               {auditions.length ? "." : ""}
             </p>
-          </div>
-        </header>
-
-        <main className="mx-auto flex max-w-6xl flex-col gap-20 px-5 pb-16 pt-6 sm:gap-28">
-          {current ? (
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-              <Stage audition={current} index={active} total={auditions.length} onStep={(d) => select(active + d)} />
-              {auditions.length > 1 && <Playlist auditions={auditions} active={active} onSelect={select} />}
-            </div>
-          ) : (
-            <a
-              href={AUDITIONS_FOLDER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--s-line)] px-5 py-3 font-semibold hover:border-[var(--s-amber)]"
-            >
-              Watch them on Google Drive <ArrowUpRight className="size-4" />
-            </a>
-          )}
-
-          <section id="photos" aria-labelledby="photos-title" className="scroll-mt-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--s-amber)]">{ARTIST_PHOTOS.kicker}</p>
-            <h2 id="photos-title" className="poster mt-2 mb-7 text-[clamp(2.5rem,8vw,4rem)] !leading-[0.9]">
-              {ARTIST_PHOTOS.title}
-            </h2>
-            <PhotoGallery section={ARTIST_PHOTOS} />
+            {current ? (
+              <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+                {/* Mounted only on this tab, so the Drive player loads when it is needed. */}
+                {tab === "tapes" && (
+                  <Stage audition={current} index={active} total={auditions.length} onStep={(d) => select(active + d)} />
+                )}
+                {auditions.length > 1 && <Playlist auditions={auditions} active={active} onSelect={select} />}
+              </div>
+            ) : (
+              <a
+                href={AUDITIONS_FOLDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--s-line)] px-5 py-3 font-semibold hover:border-[var(--s-amber)]"
+              >
+                Watch them on Google Drive <ArrowUpRight className="size-4" />
+              </a>
+            )}
           </section>
         </main>
 

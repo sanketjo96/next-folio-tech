@@ -350,6 +350,28 @@ export const ARTIST: ArtistProfile = {
  */
 const ACTING_SECTIONS = ["mhj", "chyd", "films", "podcasts", "audio"];
 
+/** Short casting profile: the first tab of /artist/auditions. Edit freely. */
+export const CASTING_PROFILE = {
+  headline: "Actor. Comic. Storyteller.",
+  intro:
+    "I'm Sanket Joshi, an actor and stand-up comedian from Pune. I've been on Marathi TV with Chala Hawa Yeu Dya and Maharashtrachi Hasyajatra, acted in short films, hosted podcasts and narrated an audiobook.",
+  facts: [
+    { label: "Based in", value: "Pune" },
+    { label: "Also", value: "Stand-up comedian" },
+    { label: "Status", value: "Open for casting" },
+  ],
+  credits: [
+    { where: "Zee Marathi", what: "Chala Hawa Yeu Dya" },
+    { where: "Sony Marathi", what: "Maharashtrachi Hasyajatra" },
+    { where: "YouTube", what: "Short films & podcasts" },
+    { where: "Google Play Books", what: "Kothimbir Vadi · audiobook" },
+  ],
+  contact: [
+    { label: "Message on Instagram", url: "https://instagram.com/laugh_with_sanket" },
+    { label: "Full portfolio", url: MAIN_PORTFOLIO.url },
+  ],
+};
+
 /** Photo album for casting (shown on /artist/auditions): looks, expressions and angles. */
 export const ARTIST_PHOTOS: ArtistSection = {
   id: "photos",
