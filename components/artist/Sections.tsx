@@ -5,6 +5,7 @@ import type { ArtistItem, ArtistReel, ArtistSection } from "@/lib/data/artist";
 import { youtubeInfo } from "@/lib/data/artist";
 import { seenAttrs, track, trackAttrs } from "@/lib/analytics";
 import BookingForm from "./BookingForm";
+import PhotoGallery from "./PhotoGallery";
 
 /** Devanagari titles get the Marathi font. */
 const isMarathi = (text: string) => /[ऀ-ॿ]/.test(text);
@@ -489,6 +490,16 @@ export function AudioSection({ section, index }: SectionProps) {
           </li>
         ))}
       </ul>
+    </SectionShell>
+  );
+}
+
+/* ---------------------------------------------------------------- Gallery */
+
+export function GallerySection({ section, index }: SectionProps) {
+  return (
+    <SectionShell section={section} index={index}>
+      <PhotoGallery section={section} />
     </SectionShell>
   );
 }
