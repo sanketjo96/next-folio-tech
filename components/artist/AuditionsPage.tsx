@@ -13,6 +13,9 @@ const PATH = "/artist/auditions";
 const TITLE = "Sanket Joshi · Casting profile";
 const DESCRIPTION = "Actor Sanket Joshi: about, photos and audition tapes.";
 
+/** Album photos shown in the hero fan (indexes into ARTIST_PHOTOS). */
+const FAN = [3, 0, 5];
+
 const TABS = [
   { id: "about", label: "About" },
   { id: "photos", label: "Photos" },
@@ -352,21 +355,56 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
               </a>
               <CopyLink />
             </div>
-            <p className="artist-rise mt-12 text-xs font-semibold uppercase tracking-[0.3em] text-[var(--s-amber)] sm:mt-16" style={{ "--i": 1 } as React.CSSProperties}>
-              Casting profile
-            </p>
-            <h1
-              className="poster artist-rise mt-3 text-[clamp(3.75rem,17vw,8rem)] !leading-[0.8] drop-shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
-              style={{ "--i": 2 } as React.CSSProperties}
-            >
-              Sanket <span className="text-[var(--s-orange)]">Joshi</span>
-            </h1>
+            <div className="grid items-end gap-10 lg:grid-cols-[1fr_440px]">
+              <div className="pb-2">
+                <div className="artist-rise mt-12 flex flex-wrap items-center gap-3 sm:mt-16" style={{ "--i": 1 } as React.CSSProperties}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--s-amber)]">Casting profile</p>
+                  <span className="rotate-[-3deg] rounded-full bg-[var(--s-amber)] px-3 py-1 text-xs font-extrabold text-[var(--s-bg)] shadow-lg">
+                    ✦ Open for casting
+                  </span>
+                </div>
+                <h1
+                  className="poster artist-rise mt-4 text-[clamp(3.75rem,17vw,8.5rem)] !leading-[0.8] drop-shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
+                  style={{ "--i": 2 } as React.CSSProperties}
+                >
+                  <span className="block">Sanket</span>
+                  <span className="block text-[var(--s-orange)]">Joshi</span>
+                </h1>
+                <p className="artist-rise mt-5 text-sm text-[var(--s-ink)]/75 sm:text-base" style={{ "--i": 3 } as React.CSSProperties}>
+                  Actor · Stand-up comedian · Storyteller · Pune
+                </p>
+              </div>
+              {/* A small fan of photos, desktop only */}
+              <div className="artist-rise relative hidden h-[360px] lg:block" style={{ "--i": 3 } as React.CSSProperties} aria-hidden>
+                {FAN.map((n, k) => {
+                  const p = ARTIST_PHOTOS.items[n];
+                  if (!p?.thumbnail) return null;
+                  const pos = [
+                    "left-0 top-10 -rotate-[8deg]",
+                    "left-[130px] top-0 z-10 rotate-[1deg]",
+                    "left-[260px] top-12 rotate-[9deg]",
+                  ][k];
+                  return (
+                    <div
+                      key={p.url}
+                      className={"absolute w-[170px] overflow-hidden rounded-2xl border-[5px] border-[#f4ece2] bg-[#f4ece2] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] transition-transform duration-500 hover:z-20 hover:-translate-y-2 hover:rotate-0 " + pos}
+                    >
+                      <div className="relative aspect-[3/4]">
+                        <Image src={p.thumbnail} alt="" fill sizes="170px" className="object-cover object-top" />
+                      </div>
+                      <p className="px-1 pb-1 pt-1.5 text-center text-[11px] font-bold uppercase tracking-[0.15em] text-[#2a211c]">{p.title}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </header>
 
         {/* Tabs */}
         <nav id="tabs" className="sticky top-0 z-30 scroll-mt-0 border-b border-[var(--s-line)] bg-[var(--s-bg)]/85 backdrop-blur-md">
-          <div role="tablist" aria-label="Casting profile" className="mx-auto flex max-w-6xl gap-1 px-5 py-3">
+          <div className="mx-auto max-w-6xl px-5 py-3">
+          <div role="tablist" aria-label="Casting profile" className="inline-flex gap-1 rounded-full border border-[var(--s-line)] bg-white/[0.04] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
             {TABS.map((t, i) => {
               const count = t.id === "photos" ? ARTIST_PHOTOS.items.length : t.id === "tapes" ? auditions.length : null;
               const on = tab === t.id;
@@ -380,8 +418,10 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
                   aria-controls={`panel-${t.id}`}
                   onClick={() => openTab(t.id)}
                   className={
-                    "inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-bold transition-colors sm:px-5 sm:text-base " +
-                    (on ? "bg-[var(--s-orange)] text-[var(--s-bg)]" : "text-[var(--s-muted)] hover:bg-white/5 hover:text-[var(--s-ink)]")
+                    "inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-bold transition-colors sm:h-11 sm:px-5 sm:text-base " +
+                    (on
+                      ? "bg-[var(--s-orange)] text-[var(--s-bg)] shadow-[0_8px_24px_-8px_rgba(255,107,44,0.8)]"
+                      : "text-[var(--s-muted)] hover:bg-white/5 hover:text-[var(--s-ink)]")
                   }
                 >
                   <span className={"hidden tabular-nums sm:inline " + (on ? "opacity-70" : "text-[var(--s-faint)]")}>{pad(i + 1)}</span>
@@ -393,6 +433,7 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
               );
             })}
           </div>
+          </div>
         </nav>
 
         <main className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:pt-14">
@@ -401,20 +442,29 @@ export default function AuditionsPage({ auditions }: { auditions: Audition[] }) 
           </section>
 
           <section role="tabpanel" id="panel-photos" aria-labelledby="tab-photos" hidden={tab !== "photos"}>
-            <p className="mb-6 text-sm text-[var(--s-muted)] sm:text-base">
-              {ARTIST_PHOTOS.items.length} looks and expressions. Tap a photo to see it full screen.
-            </p>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--s-amber)]">Looks &amp; expressions</p>
+                <h2 className="poster mt-2 text-[clamp(2.25rem,6vw,3.5rem)] !leading-[0.9]">The album</h2>
+              </div>
+              <p className="text-sm text-[var(--s-muted)]">{ARTIST_PHOTOS.items.length} photos · tap one to see it full screen</p>
+            </div>
             <PhotoGallery section={ARTIST_PHOTOS} />
           </section>
 
           <section role="tabpanel" id="panel-tapes" aria-labelledby="tab-tapes" hidden={tab !== "tapes"}>
-            <p className="mb-6 text-sm text-[var(--s-muted)] sm:text-base">
-              {auditions.length
-                ? `${auditions.length} tape${auditions.length === 1 ? "" : "s"}. Pick one from the list`
-                : "The tapes are loading. Please check back in a minute."}
-              {auditions.length > 1 && <span className="hidden lg:inline">, or use ← → to step through</span>}
-              {auditions.length ? "." : ""}
-            </p>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--s-amber)]">On camera</p>
+                <h2 className="poster mt-2 text-[clamp(2.25rem,6vw,3.5rem)] !leading-[0.9]">Audition tapes</h2>
+              </div>
+              <p className="text-sm text-[var(--s-muted)]">
+                {auditions.length
+                  ? `${auditions.length} tape${auditions.length === 1 ? "" : "s"}`
+                  : "The tapes are loading. Please check back in a minute."}
+                {auditions.length > 1 && <span className="hidden lg:inline"> · use ← → to step through</span>}
+              </p>
+            </div>
             {current ? (
               <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
                 {/* Mounted only on this tab, so the Drive player loads when it is needed. */}
