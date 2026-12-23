@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { Check, Play, Share2, Ticket } from "lucide-react";
+import { Check, Clapperboard, Play, Share2, Ticket } from "lucide-react";
 import { Facebook, Instagram, SoundCloud } from "@/components/icons/BrandIcons";
 import { useState } from "react";
+import { useRouter } from "next/router";
 import type { ArtistIcon, ArtistProfile } from "@/lib/data/artist";
 import { formatShowDate, type Show } from "@/lib/shows";
 import { track, trackAttrs } from "@/lib/analytics";
@@ -66,6 +67,9 @@ export default function StageHero({
 }) {
   const [first, last] = profile.name.split(" ");
   const photo = profile.heroPhoto;
+  // The auditions page is unlisted: its button shows only with ?root=1 in the URL.
+  const { query } = useRouter();
+  const showAuditions = query.root === "1";
 
   return (
     <header
@@ -173,6 +177,18 @@ export default function StageHero({
                   day: "numeric",
                   month: "short",
                 })}
+              </a>
+            )}
+            {showAuditions && (
+              // Full page load: the auditions page fetches its own data.
+              // eslint-disable-next-line @next/next/no-html-link-for-pages
+              <a
+                href="/artist/auditions?root=1"
+                {...trackAttrs("Artist: Auditions button")}
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-[var(--s-line)] bg-black/40 px-5 font-bold backdrop-blur transition-colors hover:border-[var(--s-amber)] hover:text-[var(--s-amber)]"
+              >
+                <Clapperboard className="size-4" />
+                Auditions
               </a>
             )}
             <span className="flex gap-3">
